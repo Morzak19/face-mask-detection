@@ -9,4 +9,3 @@ notebooks/runs/
 !model/weights/best.pt
 .streamlit/secrets.toml
 .DS_Store
-.claude/
