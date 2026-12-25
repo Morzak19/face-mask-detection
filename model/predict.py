@@ -29,7 +29,7 @@ def load_model() -> ort.InferenceSession:
     return ort.InferenceSession(str(MODEL_PATH), providers=["CPUExecutionProvider"])
 
 
-def inference(data, conf: float = 0.35, iou: float = 0.5) -> list[Detection]:
+def inference(data, conf: float = 0.48, iou: float = 0.5) -> list[Detection]:
     """Detect faces in an RGB image (PIL or numpy) and classify their mask state."""
     image = to_rgb(data)
     session = load_model()
@@ -57,15 +57,18 @@ def inference(data, conf: float = 0.35, iou: float = 0.5) -> list[Detection]:
 
 
 def draw(data, detections: list[Detection]) -> np.ndarray:
-    """Return a copy of the RGB image with labelled boxes."""
+    """Return a copy of the RGB image with numbered, labelled boxes."""
     image = to_rgb(data).copy()
     line = max(2, round(max(image.shape[:2]) / 400))
     font = max(0.45, max(image.shape[:2]) / 1600)
-    for det in detections:
+    for number, det in enumerate(detections, 1):
         x1, y1, x2, y2 = det.box
         color = COLORS[det.class_id]
-        text = f"{det.label} {det.confidence:.0%}"
+        text = f"{number}: {det.label} {det.confidence:.0%}"
         (tw, th), base = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, font, 1)
+        if len(detections) > 1 and tw > 2 * (x2 - x1):  # small face in a group: number only
+            text = str(number)
+            (tw, th), base = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, font, 1)
         ty = y1 if y1 > th + base + 4 else y2 + th + base + 4
         cv2.rectangle(image, (x1, y1), (x2, y2), color, line)
         cv2.rectangle(image, (x1, ty - th - base - 4), (x1 + tw + 6, ty), color, -1)
