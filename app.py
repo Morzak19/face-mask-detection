@@ -19,7 +19,7 @@ st.write("Finds every face in an image and says whether it is **with a mask**, "
 
 with st.sidebar:
     st.header("Settings")
-    conf = st.slider("Minimum confidence", 0.10, 0.90, 0.35, 0.05,
+    conf = st.slider("Minimum confidence", 0.10, 0.90, 0.48, 0.01,
                      help="Raise it to hide uncertain detections.")
     iou = st.slider("Overlap threshold (NMS)", 0.10, 0.90, 0.50, 0.05,
                     help="Lower it if one face gets several boxes.")
@@ -37,8 +37,8 @@ def show_result(image: Image.Image):
             st.info("No faces found. Try a lower minimum confidence.")
             return
         counts = Counter(d.label for d in detections)
-        for col, name in zip(st.columns(3), CLASS_NAMES):
-            col.metric(name, counts.get(name, 0))
+        for col, name, title in zip(st.columns(3), CLASS_NAMES, ["With", "Without", "Incorrect"]):
+            col.metric(title, counts.get(name, 0))
         st.dataframe(
             [{"Face": i, "Prediction": d.label, "Confidence": d.confidence}
              for i, d in enumerate(detections, 1)],

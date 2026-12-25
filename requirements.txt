@@ -1,0 +1,7 @@
+streamlit==1.69.0
+streamlit-webrtc==0.79.1
+av==19.1.0
+onnxruntime==1.32.0
+opencv-python-headless==5.1.0.95
+numpy==2.5.5
+pillow==13.0.0
