@@ -2,7 +2,7 @@
 
 Finds every face in an image and classifies it as **with mask**, **without mask** or **mask worn incorrectly**. A YOLO11-nano detector is fine-tuned on a public dataset and served through a Streamlit app that accepts images, photos, videos and a live webcam.
 
-**Demo:** not deployed yet. Follow the steps below to run it locally.
+**Demo:** https://facemaskdetecti0n.streamlit.app/
 
 ## Results
 
