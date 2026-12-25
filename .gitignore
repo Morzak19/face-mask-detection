@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+data/
+runs/
+notebooks/runs/
+*.pt
+!model/weights/best.pt
+.streamlit/secrets.toml
+.DS_Store
