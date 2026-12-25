@@ -30,7 +30,7 @@ with st.sidebar:
 def show_result(image: Image.Image):
     image = ImageOps.exif_transpose(image).convert("RGB")
     detections = inference(image, conf, iou)
-    left, right = st.columns([3, 2])
+    left, right = st.columns(2)
     left.image(draw(image, detections), caption="Detections")
     with right:
         if not detections:
@@ -40,11 +40,10 @@ def show_result(image: Image.Image):
         for col, name, title in zip(st.columns(3), CLASS_NAMES, ["With", "Without", "Incorrect"]):
             col.metric(title, counts.get(name, 0))
         st.dataframe(
-            [{"Face": i, "Prediction": d.label, "Confidence": d.confidence}
+            [{"Face": i, "Confidence": d.confidence, "Prediction": d.label}
              for i, d in enumerate(detections, 1)],
             hide_index=True,
-            column_config={"Confidence": st.column_config.ProgressColumn(
-                min_value=0.0, max_value=1.0, format="percent")},
+            column_config={"Confidence": st.column_config.NumberColumn(format="percent")},
         )
 
 
